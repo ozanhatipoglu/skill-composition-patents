@@ -1,0 +1,25 @@
+\subsection{Transition equations used in the collocation check}
+
+Let \(G_t=\int_0^t\gamma(s)\dd s\), \(L_t=\int_0^t[r(s)-\rho]\dd s\), and \(R_t=L_t+\rho t\). The unknowns are \(\gamma\) and \(r-\rho\) at the grid nodes, the starting low-skill basket and the consumption ratio, and the skilled share when schooling responds. Between grid nodes each rate is linear. If \(m_i=(v_{i+1}-v_i)/(t_{i+1}-t_i)\) is the slope of a rate path \(v\), its integral at \(t_i+u\) is its integral at \(t_i\) plus \(v_i u+m_i u^2/2\). This follows by integrating \(v_i+m_i s\) from \(0\) to \(u\). To invert the integral on a segment, solve \(d=v_i u+m_i u^2/2\) for \(u\ge0\); rationalizing the quadratic root gives \(u=2d/(v_i+\sqrt{v_i^2+2m_i d})\), with \(u=d/v_i\) when \(m_i=0\). The implemented rate paths are positive and continue at their terminal rates.
+
+The frontier is \(N(t)=e^{G_t}\) and the baskets are \(q_0 e^{L_t}\) and \(zq_0e^{L_t}\). The two blocks of protected ranks are
+\[
+ (n_o(t),1],\quad (n_n(t),N(t)],\qquad
+ n_o(t)=e^{\gamma_0\min(t-\eta_0,0)},\quad
+ n_n(t)=e^{G_{\max(t-\eta,0)}} .
+\]
+The first lower bound is the issue rank at \(t-\eta_0\) before all old grants expire, and it equals one thereafter. The new bound is one until the first new grant expires. For a basket of size \(q_i\), set \(Q_{v,i}=\min(q_i,N)\). Its protected purchases are
+\[
+ Q_{p,i}=\pos{\min(q_i,1)-n_o}+\pos{Q_{v,i}-n_n}.
+\]
+This sums the intersections of the purchase interval with the two protected blocks. Spending is \(q_i-\pi(Q_{v,i}-Q_{p,i})\), since all purchases cost one less the discount \(\pi\) on expired varieties. Labor used is \(a_1 Q_{v,i}+a_0(q_i-Q_{v,i})\) before division by \(N\). Aggregate the two groups with weights \(1-\lambda,\lambda\), divide by \(N\), and subtract \(1-\lambda+\omega(\lambda-\kappa\gamma)\) to obtain the resource residual.
+
+A grant issued at \(u\) has rank \(e^{G_u}\). The low-skill household reaches it when \(\ln q_0+L_t\) reaches \(G_u\). The implied date is clipped to the grant interval \([u,u+\eta]\). Define \(D_r(t)=\int_0^t e^{-R_s}\dd s\) and denote the clipped date by \(t_L(u)\). Multiplying the discounted cash flows by \(e^{R_u}\) expresses the value in units of the issue date:
+\[
+ V_E(u)=\pi e^{R_u}
+ \bigl[\lambda(D_r(u+\eta)-D_r(u))
+      +(1-\lambda)(D_r(u+\eta)-D_r(t_L(u)))\bigr].
+\]
+The entry residual is \(V_E(u)-\kappa\omega(\gamma(u),\lambda)/a_0\). The inherited value is the analogous integral for old protected purchases: integrate \(e^{-R_t}\pi\) times the weighted first intersection in \(Q_{p,i}\) up to \(\eta_0\). For each household the budget residual is the present value of spending less wages, minus that common initial value.
+
+The solver imposes entry and resources at grid nodes, the low-skill budget, the terminal condition \(r_T-\rho=\gamma_T\), and the schooling equation when the skilled share is free. It independently checks the skilled budget and compares the pointwise purchase candidates over all price segments. On each grid interval an eight-point Gauss--Legendre rule integrates the discounted flows: for nodes \(\xi_j\) and weights \(\omega_j\) on \([-1,1]\), the sample dates are \(t_i+(t_{i+1}-t_i)(1+\xi_j)/2\) and the weights are \((t_{i+1}-t_i)\omega_j/2\). Integration continues past the splice \(T\) until \(T+\max(\eta_0,\eta)\) to allow all pre-splice vintages to expire. After that date \(U\), quantities and wages grow at the terminal rate and the discounted tail of a net outlay \(f(U)\) equals \(e^{-R_U}f(U)/\rho\). This follows by evaluating \(\int_0^\infty e^{-(r_T-\gamma_T)s}\dd s=1/\rho\).

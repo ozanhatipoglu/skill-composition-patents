@@ -1,0 +1,92 @@
+\section{Schooling under alternative protected prices}
+\label{sec:pricing_proof}
+
+Fix \(\gamma\) and \(\lambda\) and let all protected varieties sell at \(c=c(\lambda)\) with \(p<c\le1\). The service price remains one and the expired price remains \(p\). Write \(m=c-p>0\) for the margin on protected sales, \(x=x_L\), \(h=x_H\), \(b=\rho S\), \(d=e^{-\gamma\eta}\), \(r=\rho+\gamma\), and \(\Delta=(\omega-1)/a_0>0\). The patent-value and portfolio formulas in \bodyeqref{eq:entrant} and \bodyeqref{eq:profits} apply with \(m\) in place of \(\pi\). We hold \(c\) fixed when differentiating with respect to \(\eta\) at the given \(\lambda\). Assume the household quantities are in strict price bands and that skilled households buy services.
+
+When \(x<d\), \(b=m\lambda(1-d-\gamma J)\), \(x=(1/a_0+b)/p\), and \(h=\omega/a_0+b+1-c+md\). It follows that \(0<b_\eta=m\lambda\gamma(d-e^{-r\eta})<m\gamma d\). Thus \(x\) rises and \(h\) falls after a marginal extension at the fixed growth rate and skill share. The log consumption advantage \(\ln(h/x)\) decreases.
+
+When \(x>d\), the two budgets give \(cx=1/a_0+b+md\) and \(h=cx+\Delta+1-c\). Substituting the equity equation yields \(cx=1/a_0+m[\lambda+(1-\lambda)x]-\gamma V_E\). Hence
+\begin{align*}
+ c x_\eta&=m(1-\lambda)x_\eta-\gamma(m e^{-r\eta}+V_{E,x}x_\eta),\\
+ [c-m(1-\lambda)(1-x^{\rho/\gamma})]x_\eta&=-\gamma m e^{-r\eta}.
+\end{align*}
+The bracket is positive since \(m<c\) and \(0<x<1\), so \(x_\eta<0\). Because \(h>cx\), the derivative \((c/h-1/x)x_\eta\) of \(\ln(h/x)\) is positive. A positive density of households at the education cutoff transmits this log consumption effect to the private schooling incentive. If \(E_\lambda>0\) for \(E=\lambda-F(\ln(h/x)/\rho)\), implicit differentiation gives the same sign for the equilibrium schooling response conditional on growth. The derivative \(c'(\lambda)\) can affect \(E_\lambda\), so this last condition matters with a demand-responsive price. It persists for sufficiently small smooth changes in the rule near a baseline with strict bands and \(E_\lambda>0\).
+
+\ifdefined\extended
+In the local prospective calculation, existing grants preserve their scheduled maturity, and all protected products follow the same price rule. On the early-market branch the flow of operating profit per active patent is \(m(\lambda)\lambda\). Replacing \(\pi\) by \(m(\lambda)\) in the remaining-life valuation delivers the inherited market value. It still does not depend directly on the new term at fixed \(g,\lambda\). The changes in the wage and price slopes do enter the derivatives with respect to \(g\) and \(\lambda\). Thus the algebraic reason for the difference between the patent experiments survives, while the ordering of the stationary and prospective multipliers must be checked for the new environment.
+\fi
+
+\subsection{Matching the reference under the alternative pricing rule}
+With \(c(\lambda)=1-\delta\lambda\) and inactive low-skill purchases, the baseline budget closure is \(b=m(\lambda)\lambda(1-d-\gamma J)\). Expired varieties cost \(p\), protected varieties cost \(c\), and services cost one. Thus \(x=(1/a_0+b)/p\) and \(h=\omega/a_0+b+1-c+md\), the latter following from \(h-(1-c)-md=\omega/a_0+b\). These baskets at the reference identify the two retargeted parameters through \(R=0\) and the uniform schooling cutoff:
+\[
+ \kappa=a_0m\lambda J/\omega,\qquad
+ \bar\varepsilon=\ln(h/x)/(\rho\lambda).
+\]
+For the fixed lower price, evaluate \(c\) at the reference skilled share and hold it at that value in the residuals. For the responsive price, re-evaluate \(c(\lambda)\) at each perturbed skilled share. The fixed and responsive prices then coincide at the comparison allocation. Centered differences in growth, skill, and term take the same form as in Appendix~\ref{sec:stationary_derivative_steps}. Fixed schooling gives \(M_f=-R_\eta/R_\gamma\). With responsive schooling, write the differentiated residuals as
+\[
+ \begin{pmatrix}R_\gamma&R_\lambda\\ E_\gamma&E_\lambda\end{pmatrix}
+ \begin{pmatrix}M_e\\ \lambda'(\eta)\end{pmatrix}
+   =-\begin{pmatrix}R_\eta\\E_\eta\end{pmatrix}.
+\]
+Solving this system and computing \(100(M_e/M_f-1)\) gives the reported sensitivity measure. Checks at two step sizes verify the numerical derivatives within the admissible price bands.
+
+\subsection{Derivation for age-dependent posted prices}
+\begin{proof}[Proof of the age-dependent price extension]
+At fixed \(\gamma,\lambda\), put \(m(a)=c(a,\lambda)-p\), \(d=e^{-\gamma\eta}\), and \(\tau=-\ln x/\gamma\). A price weakly decreasing in age is weakly increasing in the purchase rank before expiry, and falls to \(p\) on expiry. The resulting stationary expenditure schedule is convex in the quantity bought. The high-skill household buys all varieties and a service at marginal price one. The per-variety profit flow and entrant value are the age integrals of \(m(a)[\lambda+(1-\lambda)\mathbf1_{\{a\ge\tau\}}]\) with weights \(\gamma e^{-\gamma a}\) and \(e^{-ra}\), respectively. Hence the portfolio identity gives the annuitized common equity
+\[
+ b=\gamma\int_0^\eta m(a)[\lambda+(1-\lambda)\mathbf1_{\{a\ge\tau\}}]
+             (e^{-\gamma a}-e^{-ra})\,\dd a.
+\]
+The high-skill spending is \(h-1+p+\gamma\int_0^\eta m(a)e^{-\gamma a}\dd a\). When \(x<d\), low-skill spending is \(px\), so, at fixed \(\gamma,\lambda\),
+\begin{align*}
+ b_\eta&=\gamma\lambda m(\eta)(d-e^{-r\eta}),\qquad x_\eta=b_\eta/p>0,\\
+ h_\eta&=b_\eta-\gamma m(\eta)d
+ =-\gamma m(\eta)d[1-\lambda(1-e^{-\rho\eta})]<0 .
+\end{align*}
+Thus \(\partial_\eta\ln(h/x)<0\).
+
+When \(x>d\), the low-skill household spends \(px+\gamma\int_\tau^\eta m(a)e^{-\gamma a}\dd a\). With \(x\) fixed, the extra interval of protected sales goes to both groups. Therefore \(b_\eta|_x=\gamma m(\eta)(d-e^{-r\eta})\). At fixed term the derivatives in \(x\) of low-skill spending and equity are \(c(\tau,\lambda)\) and \(b_x=(1-\lambda)m(\tau)(1-x^{\rho/\gamma})\), respectively. These follow by differentiating the lower limit using \(\tau_x=-1/(\gamma x)\). The low-skill budget gives
+\[
+ (c(\tau,\lambda)-b_x)x_\eta
+ =\gamma m(\eta)(d-e^{-r\eta})-\gamma m(\eta)d
+ =-\gamma m(\eta)e^{-r\eta}.
+\]
+Its coefficient is strictly positive because \(m(\tau)<c(\tau,\lambda)\). The high-skill budget gives \(h_\eta=b_x x_\eta+b_\eta|_x-\gamma m(\eta)d=c(\tau,\lambda)x_\eta\). Thus
+\[
+ \partial_\eta\ln(h/x)=(c(\tau,\lambda)/h-1/x)x_\eta>0
+\]
+since \(h>1>x\) and \(c(\tau,\lambda)\le1\). Dividing by \(\rho\) gives the private schooling-gain derivative.
+
+For a schedule depending only on age, the partial equity derivative at fixed \(x\) is
+\[
+ b_\lambda\big|_x
+ =\gamma\int_0^{\min(\eta,\tau)}m(a)(e^{-\gamma a}-e^{-ra})\,\dd a>0.
+\]
+Only those ages add skilled buyers without replacing an existing unskilled purchase. The low-skill budget gives \((p_i-b_x)x_\lambda=b_\lambda|_x\), where \(p_i=p\) and \(b_x=0\) in the inactive band, or \(p_i=c(\tau)\) with \(p_i-b_x>0\) in the active band. Thus \(x_\lambda>0\). Differentiating the high-skill budget gives \(h_\lambda=b_\lambda|_x+b_x x_\lambda+\omega_\lambda/a_0=p_i x_\lambda+\omega_\lambda/a_0\). It follows that
+\[
+ D_\lambda=(p_i/h-1/x)x_\lambda+\omega_\lambda/(a_0h)<0
+\]
+when \(\omega_\lambda\le0\), and therefore \(E_\lambda=1-(f/\rho)D_\lambda>0\). More generally, differentiating the interior schooling condition gives \(\ell_\eta=(f/\rho)\partial_\eta\ln(h/x)/E_\lambda\). Its sign agrees when \(f>0,E_\lambda>0\).
+\end{proof}
+
+\subsection{Schedules and matched wage thresholds}
+The numerical schedules use \(c(a)=1-\delta(1-e^{-0.10a})\), so \(m(a)=\pi-\delta+\delta e^{-0.10a}\). Define
+\[
+ J_m(r,\eta)=(\pi-\delta)J(r,\eta)+\delta J(r+0.10,\eta).
+\]
+In the early market the stationary equity is \(b=\lambda g[J_m(g,\eta)-J_m(r,\eta)]\). The stationary high-skill basket subtracts \(gJ_m(g,\eta)\) from the sum of wage income, \(b\), and \(1-p\). \ifdefined\extended
+For the prospective comparison the inherited profit stock at the announcement is
+\begin{align*}
+ A_0&=\lambda\gamma_0\int_0^{\eta_0}
+ m(a)e^{-\gamma_0 a}\!\int_0^a e^{-(r-\gamma_0)t}\dd t\,\dd a\\
+ &=\frac{\lambda\gamma_0}{r-\gamma_0}
+       [J_m(\gamma_0,\eta_0)-J_m(r,\eta_0)].
+\end{align*}
+The inner integral reflects sales of old grants at age \(a\) through calendar date \(a\). In the high-skill household budget the present value of the margin on future grants is \(g J_m(r,\eta)/\rho\) per skilled household. This replaces \(\pi gJ/\rho\) in the constant-price case, and \(J_m\) enters the new-entrant value. 
+\fi
+
+The matched experiments keep \(g,\lambda,\omega,\eta\) fixed at the reference and set \(\kappa=a_0 V_E/\omega\) and \(\bar\varepsilon=\ln(h/x)/(\rho\lambda)\). Since \(B>0\), \(A<0<T\) and \(\chi,\psi<1\) in the tested range, amplification is equivalent to \(K_w=T\ell_g-A\ell_\eta>0\). At a matched allocation, \(E_\lambda,\ell_\eta,B,T\) are independent of \(s_\gamma\). Also \(A\) and \(\ell_g\) are affine in \(s_\gamma\), because the wage level is fixed and \(\omega_g=\omega s_\gamma/g\). Thus \(K_w\) is affine in \(s_\gamma\). Evaluating its zero from its values at \(0\) and \(0.16\) gives
+\[
+ s_\gamma^*=-0.16\,\frac{K_w(0)}{K_w(0.16)-K_w(0)}.
+\]
+We check the regularity and strict price bands for the reported schedules and recompute the zero-feedback prediction at the resulting threshold. The horizontal axis is the age discount just before the original expiry date, \(100\delta(1-e^{-0.10\eta_0})\) price points.

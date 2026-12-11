@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage{pgfplots,float}
+\usepackage{xr}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.16,
+  every axis/.append style={width=.88\linewidth,height=5cm,axis lines=left,
+  tick label style={font=\small},label style={font=\small},grid=major,
+  major grid style={draw=gray!20},legend style={draw=none,font=\small,fill=none}}}
+\definecolor{plotblue}{HTML}{1F577A}
+\definecolor{plotred}{HTML}{A23B32}
+\definecolor{timelineSlate}{HTML}{55657A}
+\definecolor{timelineTeal}{HTML}{08796F}
+\newtheoremstyle{plainstatement}{.6em}{.6em}{\normalfont}{}{\normalfont}{.}{.7em}{}
+\theoremstyle{plainstatement}
+\newtheorem{proposition}{\textit{Proposition}}
+\newtheorem*{extension}{Extension}
+\newcommand{\appendixnumbering}{%
+  \numberwithin{equation}{section}%
+  \numberwithin{figure}{section}%
+  \numberwithin{table}{section}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bodyeqref}[1]{\eqref{#1}}
+\newcommand{\bodyref}[1]{\ref{#1}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.77}
+\author{}
+\date{}
+\input{output/revision_values}
+\input{output/reader_figures}
+\input{output/policy_chart_values}
+\input{output/wealth_values}
+\input{output/age_price_values}

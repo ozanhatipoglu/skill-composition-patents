@@ -1,0 +1,89 @@
+\subsection{Derivative inputs and budget substitution}\label{sec:stationary_derivative_steps}
+
+For a fixed term and rate let \(J=\int_0^\eta e^{-ra}\dd a\) and
+\(K=\int_\tau^\eta e^{-ra}\dd a\) on the active side. The discounted first moment used in differentiating them is
+\begin{align*}
+ M(r;u,v)&=\int_u^v a e^{-ra}\dd a
+   =\left[-\frac{e^{-ra}(1+ra)}{r^2}\right]_u^v,\\
+ J_\gamma&=-M(r;0,\eta),\qquad J_\eta=e^{-r\eta},\qquad J_\lambda=0,\\
+ \tau_\gamma\big|_x&=-\tau/\gamma,\qquad \tau_x=-1/(\gamma x),\\
+ K_\gamma\big|_x&=-M(r;\tau,\eta)+e^{-r\tau}\tau/\gamma,\\
+ K_\eta\big|_x&=e^{-r\eta},\qquad K_\lambda\big|_x=0,\qquad
+ K_x=x^{\rho/\gamma}/\gamma .
+\end{align*}
+The moment antiderivative follows by integrating by parts with \(a\) as the first factor and \(-e^{-ra}/r\) as the integrated second factor. On the inactive side the derivatives of \(K\) are zero. At \(x=d\) the implementation uses the derivatives of the respective smooth expressions on each side. The remaining inputs satisfy
+\[
+ d_\gamma=-\eta d,\quad d_\lambda=0,\quad d_\eta=-\gamma d,\qquad
+ \omega_\gamma=\omega s_\gamma/\gamma,\quad
+ \omega_\lambda=-\omega s_\lambda/\lambda,\quad \omega_\eta=0 .
+\]
+The wage derivatives follow by taking logs of the wage schedule and differentiating.
+
+In the inactive regime differentiate \(b=\pi\lambda(1-d-\gamma J)\):
+\begin{align*}
+ b_\gamma&=\pi\lambda(-d_\gamma-J-\gamma J_\gamma),\\
+ b_\lambda&=\pi(1-d-\gamma J),\\
+ b_\eta&=\pi\lambda(-d_\eta-\gamma J_\eta),\\
+ x_z&=b_z/p,\qquad h_z=b_z+\omega_z/a_0+\pi d_z
+               \quad(z=\gamma,\lambda,\eta).
+\end{align*}
+Also \(V_{E,\gamma}=\pi\lambda J_\gamma\), \(V_{E,\lambda}=\pi J\), and \(V_{E,\eta}=\pi\lambda J_\eta\).
+
+In the active regime write the budget as the zero of
+\[
+ x-1/a_0-\pi[\lambda+(1-\lambda)x]+\gamma V_E=0.
+\]
+Its derivative in \(x\) is \(H=1-\pi(1-\lambda)+\gamma V_{E,x}\). Write \(V_{E,z}|_x\) for the derivative at the fixed cutoff \(x\). The entrants' derivatives are
+\[
+ V_{E,\gamma}|_x=\pi\bigl[\lambda J_\gamma+(1-\lambda)K_\gamma|_x\bigr],
+ \quad V_{E,\lambda}|_x=\pi(J-K),\quad
+ V_{E,\eta}|_x=\pi e^{-r\eta}.
+\]
+Differentiating the budget and collecting the terms in \(x_z\) on the left gives
+\begin{align*}
+ H x_\gamma&=-V_E-\gamma V_{E,\gamma}|_x,\\
+ H x_\lambda&=\pi(1-x)-\gamma V_{E,\lambda}|_x,\\
+ H x_\eta&=-\gamma V_{E,\eta}|_x .
+\end{align*}
+Then \(b_z=x_z-\pi d_z\), \(h_z=x_z+\omega_z/a_0\), and \(V_{E,z}=V_{E,z}|_x+V_{E,x}x_z\). For either regime,
+\begin{align*}
+ D_z&=h_z/h-x_z/x,\qquad
+ E_z=\mathbf 1_{\{z=\lambda\}}-\frac{F'(D/\rho)}{\rho}D_z,\qquad
+ R_z=V_{E,z}-\kappa\omega_z/a_0.
+\end{align*}
+Hence \(R_\gamma,R_\lambda,R_\eta\) and \(E_\gamma,E_\lambda,E_\eta\), together with \(\ell_z=-E_z/E_\lambda\), provide every derivative entering \bodyeqref{eq:ratio}. For a finite-difference check at point \(\theta=(\gamma,\lambda,\eta)\), for column \(j\) and relative step \(s\), evaluate a residual or quantity \(Y\) at \(\theta\pm s\theta_j e_j\) and divide their difference by \(2s\theta_j\), with \(e_j\) the corresponding coordinate vector. The centered stencil remains within the designated price band.
+
+\subsection{Density, wages, and continuation derivatives}
+Let \(H_e=f/\rho\), so \(Z=H_e/(1-H_eD_\lambda)\). At a matched allocation \(D_\lambda\) is fixed. Differentiating numerator and denominator gives
+\[
+ \frac{\dd Z}{\dd H_e}
+ =\frac{(1-H_eD_\lambda)+H_eD_\lambda}{(1-H_eD_\lambda)^2}
+ =\frac{1}{(1-H_eD_\lambda)^2}.
+\]
+If \(D_\lambda<0\), dividing both numerator and denominator of \(Z\) by \(H_e\) gives the limit \(-1/D_\lambda\). At that allocation set \(\chi=cZ,\ \psi=kZ\), with \(c,k\) fixed. The quotient rule gives
+\[
+ \frac{\dd}{\dd Z}\frac{1-kZ}{1-cZ}
+ =\frac{-k(1-cZ)+c(1-kZ)}{(1-cZ)^2}
+ =\frac{c-k}{(1-cZ)^2}.
+\]
+In the inactive regime the discounted mean sale age is \(\mu=M(r;0,\eta)/J\). Since \(V_{E,\gamma}=\pi\lambda J_\gamma=-\mu V_E\), at entry
+\[
+ A=-\mu V_E-\frac{\kappa\omega}{a_0}\frac{s_\gamma}{\gamma}
+   =-V_E(\mu+s_\gamma/\gamma).
+\]
+Similarly \(\pi J=V_E/\lambda\) and \(\omega_\lambda=-s_\lambda\omega/\lambda\), giving
+\[
+ B=\pi J-\frac{\kappa\omega_\lambda}{a_0}
+   =\frac{V_E}{\lambda}+\frac{\kappa\omega s_\lambda}{a_0\lambda}
+   =\frac{V_E}{\lambda}(1+s_\lambda).
+\]
+When \(K>0\), the total derivative \(V_{E,\lambda}\) adds the adoption contribution \(V_{E,x}x_\lambda\) to \(\pi(J-K)\).
+
+For the stationary continuation let \(\lambda^*(\gamma,\eta)\) solve \(E=0\) on a regular band and let \(G_R(\gamma,\eta)=R(\gamma,\lambda^*(\gamma,\eta),\eta)\). The chain rule gives \(G_{R,\gamma}=A+B\ell_\gamma\), \(G_{R,\eta}=T+B\ell_\eta\). If \(G_{R,\eta}\ne0\), \(G_R=0\) defines \(\eta(\gamma)\) with
+\begin{align*}
+ \eta'&=-G_{R,\gamma}/G_{R,\eta},\\
+ 0&=G_{R,\gamma\gamma}
+   +2G_{R,\gamma\eta}\eta'+G_{R,\eta\eta}(\eta')^2
+   +G_{R,\eta}\eta'' .
+\end{align*}
+At a smooth turning point \(\eta'=0\), so \(\eta''=-G_{R,\gamma\gamma}/G_{R,\eta}\). The computed curvature is checked with the centered second difference in \(\eta(\gamma)\). The adoption boundary instead solves \(x-d=0\) along the curve and has distinct one-sided derivatives.

@@ -1,0 +1,31 @@
+\section{Calculating the feedback channels}\label{sec:feedback_details}
+
+In either regime $x_H=p_m x_L+G$, with $p_m=p$ and $G=\Delta+\pi d$ before protected adoption and $p_m=1$ and $G=\Delta$ after protected adoption. Let $\Delta=(\omega-1)/a_0$ and $H_e=f(D/\rho)/\rho$. After closing the equity budget, the response of schooling to each perturbation $z=\gamma,\eta$ is
+\[
+ \ell_z=Z D_z,\qquad
+ Z=\frac{H_e}{1-H_eD_\lambda},
+ \qquad
+ D_z=\frac{G}{x_H}\left(\frac{G_z}{G}-\frac{x_{L,z}}{x_L}\right).
+\]
+For $A<0$, $B,T>0$, and regular positive multipliers, amplification is equivalent to
+$T D_\gamma+|A|D_\eta>0$. The wage, purchase, and wealth equations give the two schooling effects in this comparison. The weight on each effect comes from the corresponding entry slope.
+
+\input{derivative_steps}
+
+\subsection{Common equity income and price coverage}
+Let $\theta_W=b/(1/a_0+b)$. Before protected adoption, the proportional change in low-skill consumption is $\theta_W b_z/b$, while $G_\gamma=\omega_\gamma/a_0-\pi\eta d$ and $G_\eta=-\pi\gamma d$. The last terms measure how price coverage changes as older goods become a smaller fraction of available varieties. After protected adoption, $x_{L,z}=b_z+\pi d_z$. The same change in the stock of discounted goods now affects both groups' inframarginal purchases. Larger common asset income may make these effects quantitatively important. Its total effect requires re-solving the equity budget and the entry equation.
+
+\subsection{Education supply near the cutoff}
+A higher density at the cutoff means more households change their schooling choice for a given change in its payoff. At a matched allocation, $Z$ increases with $H_e$ at rate $(1-H_eD_\lambda)^{-2}$ and approaches $-1/D_\lambda$ as $H_e$ grows. Since both $\chi$ and $\psi$ contain $Z$, changing only the density changes the magnitude of amplification or attenuation while keeping its direction on the regular branch. In particular, if $\chi=cZ$ and $\psi=kZ$, the derivative of $M_e/M_f$ with respect to $Z$ is $(c-k)/(1-cZ)^2$. When few households are near the cutoff, even a positive margin in the multiplier criterion can correspond to little amplification.
+
+\subsection{Skill bias and the cost of employing scientists}
+Before protected adoption, let $\mu=\int_0^\eta a e^{-ra}\dd a/J$ be the discounted average age of a sale and let $s_\gamma=\gamma\omega_\gamma/\omega$. At entry $A=-V_E(\mu+s_\gamma/\gamma)$. A stronger wage response to growth can draw more households into education. It also makes research wages more sensitive to growth and steepens the direct entry response. In the active regime changes in purchase timing also enter $A$. The simulations hold the reference wage fixed when testing these slopes.
+
+\subsection{Skill supply and the wage premium}
+Write $s_\lambda=-\lambda\omega_\lambda/\omega$. A larger skill-supply response can lower the research wage more when additional households become skilled. It also reinforces the fall in the consumption premium as more households acquire skills, limiting the education response. In the inactive regime $B=V_E(1+s_\lambda)/\lambda$. The slope $s_\lambda$ is a derivative of the maintained wage schedule. An elasticity of substitution from a production function would require a different marginal-product, unit-cost, and resource system.
+
+\subsection{Early customers and the adoption delay}
+The fraction of entrant value from skilled consumers is $\lambda J/[\lambda J+(1-\lambda)K]$. One more skilled household adds an early stream of purchases worth $\pi(J-K)$, raises future protected demand through $V_{E,x_L}x_{L,\lambda}$ when $K>0$, and can reduce the research wage by the amount represented by $-\kappa\omega_\lambda/a_0$. When $\eta<\tau$, all of the entrant's receipts come from the early market, and $V_{E,x_L}=0$. The price and common-wealth effects on education remain. When $\eta>\tau$, both the length of the protected low-skill sales window and the purchasing power of those households matter. Their effects on $A$ and the available price bands can change the overall growth response even when the sign of the direct schooling response is known.
+
+\subsection{Distance from a turning point}
+The determinant of the entry and schooling Jacobian is $E_\lambda(A+B\ell_\gamma)$. The reported condition numbers scale the columns in proportional growth and skilled-share units and normalize each row to unit Euclidean length. Near a zero determinant, entry and schooling jointly impose little restriction on growth, so a small term change can move the equilibrium sharply. Section~\ref{sec:stationary_continuation} interprets these conditions for Figure~\ref{fig:regime_branch}, including the change in slope at the adoption boundary and the turning point within the protected-adoption regime.

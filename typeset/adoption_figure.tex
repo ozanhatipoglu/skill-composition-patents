@@ -1,0 +1,38 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.24cm,y=.92cm,font=\small,
+                    every node/.style={inner sep=2pt}]
+% Each panel uses the same product-age axis.
+\foreach \offset/\age/\ageText/\panel in {
+  0/\earlyAdoption/\earlyAdoptionLabel/{Adoption during protection},
+  30/\lateAdoption/\lateAdoptionLabel/{Adoption after expiry}}{
+  \begin{scope}[shift={(\offset,0)}]
+    \node[anchor=west] at (0,2.98) {\panel};
+    \draw[gray!50] (0,1.53) -- (26,1.53);
+    \draw[line width=5pt,line cap=round,timelineSlate] (0,1.53) -- (20,1.53);
+    \ifnum\offset=0
+      \draw[line width=5pt,line cap=round,timelineTeal] (\age,1.53) -- (20,1.53);
+      \node[font=\footnotesize,text=timelineTeal,anchor=south] at (13.8,1.80)
+          {Both groups buy};
+    \else
+      \node[font=\footnotesize,text=timelineSlate,anchor=south] at (10,1.80)
+          {Only early buyers};
+    \fi
+    \fill[black!85] (0,1.53) circle[radius=2.1pt];
+    \fill[black!85] (20,1.53) circle[radius=2.6pt];
+    \fill[timelineTeal] (\age,1.53) circle[radius=3.1pt];
+    \node[anchor=north west,font=\footnotesize] at (-.15,1.22) {Launch};
+    \ifnum\offset=0
+      \node[anchor=north,font=\footnotesize] at (20,1.22) {Expiry, 20 years};
+    \else
+      \node[anchor=north east,font=\footnotesize] at (20.72,1.22) {Expiry, 20 years};
+    \fi
+    \draw[timelineTeal!70] (\age,1.42) -- (\age,.48);
+    \node[anchor=north,font=\footnotesize,text=timelineTeal] at (\age,.42)
+          {Adoption, \ageText{} years};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{From launch to the first lower-income purchase. The thick bar is the same twenty-year protection window in both illustrations. In the left panel, some lower-income purchases earn the inventor protected profits. In the right panel, the first such purchase takes place once the patent has expired.}
+\label{fig:adoption_timing}
+\end{figure}

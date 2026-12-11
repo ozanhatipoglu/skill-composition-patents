@@ -1,0 +1,28 @@
+{
+  "events": {
+    "kink_growth": 0.02073271596638231,
+    "kink_term": 20.39756087382874,
+    "kink_low": 0.6551462171272959,
+    "fold_growth": 0.0594751725277653,
+    "fold_term": 14.330832154954425,
+    "fold_curve": 4103.839970071021,
+    "fold_reduced_eta": 0.050693216917436106,
+    "fixed_growth_direct_kink": 21.128095550527927
+  },
+  "policy_20_3": {
+    "term": 20.3,
+    "responsive": true,
+    "low": -2.0551252049687752e-05,
+    "high": 0.0004245054449023779,
+    "composition": 0.0004359049611236303,
+    "education": -0.0004354065389294348,
+    "growth": 0.019747381891891888,
+    "total": 0.020151834506938773,
+    "ce": 2.035625355450899,
+    "growth_share": 0.9799297371706968
+  },
+  "stationary_percent": -3.683300940820977,
+  "prospective_percent": 36.2532679154242,
+  "minimum_low_slack": 0.001130900912434285,
+  "minimum_high_slack": 0.14463763466192558
+}

@@ -1,0 +1,15 @@
+regime,relative_step,max_absolute_error
+First adoption follows expiry,0.0001,1.3440259127861509e-08
+First adoption follows expiry,3e-05,1.2463097220916097e-09
+First adoption follows expiry,1e-05,2.885969241361863e-10
+First adoption follows expiry,3e-06,1.581996755817272e-09
+First adoption precedes expiry,0.0001,1.9224445679810742e-07
+First adoption precedes expiry,3e-05,1.7791407458389585e-08
+First adoption precedes expiry,1e-05,1.5081411675055278e-09
+First adoption precedes expiry,3e-06,3.8886547315541975e-09
+Left derivative at kink,4.902546957381842e-05,2.2351073659856308e-08
+Left derivative at kink,4.9025469573818425e-06,2.2346096097657087e-09
+Left derivative at kink,4.902546957381842e-07,2.0956281241574226e-10
+Right derivative at kink,4.902546957381842e-05,2.7607251496149232e-08
+Right derivative at kink,4.9025469573818425e-06,2.7602381604333037e-09
+Right derivative at kink,4.902546957381842e-07,2.8555103865225e-10

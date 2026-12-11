@@ -1,0 +1,19 @@
+{
+  "reference": {
+    "rho": 0.04,
+    "a0": 2.0,
+    "a1": 1.55,
+    "schooling_cost": 42.0,
+    "wage_level": 1.95,
+    "skill_elasticity": 0.15,
+    "growth_elasticity": 0.1,
+    "reference_skill": 0.38,
+    "reference_growth": 0.02,
+    "old_term": 20.0
+  },
+  "kappa": 0.8867662837539425,
+  "active_example_changes": {
+    "a1": 1.1,
+    "growth_elasticity": 0.6
+  }
+}

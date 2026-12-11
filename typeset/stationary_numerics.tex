@@ -1,0 +1,43 @@
+\subsection{Reference calibration and matched experiments}
+Let \(Y_i=\bar w_i+b\) be the right side of the normalized household budget. Solving its two affine pieces gives
+\[
+ x_i(Y_i)=
+ \begin{cases}
+ Y_i/p,&Y_i\le pd,\\
+ Y_i+\pi d,&Y_i\ge pd.
+ \end{cases}
+\]
+At the threshold both give \(d\). At each trial \((\gamma,\lambda,\eta)\) the solver uses these baskets in \(P\) and \(V_E\) and solves \(b-P+\gamma V_E=0\); the proof of \textit{Proposition}~\bodyref{prop:wealth} supplies the derivative of this residual. With uniform costs, the schooling target follows by integrating the constant density:
+\[
+ F(y)=\max(0,\min(1,y/\bar\varepsilon)),\qquad
+ \lambda-F\!\left(\frac{\ln(x_H/x_L)}{\rho}\right)=0 .
+\]
+For the baseline, fix \((\gamma,\eta)=(\gamma_0,\eta_0)\), solve the last equation for \(\lambda_0\) with the equity closure applied, then set \(\kappa=a_0V_E/\omega\) at that allocation. Holding \(\kappa\) fixed, the stationary comparative statics solve \(R=0\) alone at a fixed skilled share or \(R=E=0\) when schooling responds. The change reported as a percentage of the fixed-schooling response is \(100(M_e/M_f-1)\). To express each marginal growth response in percentage points per extra year, multiply the corresponding \(M\) by \(100\).
+
+For a matched beta cost distribution, normalize cost by \(\bar\varepsilon\) and write
+\[
+ F_{\alpha,\beta}(\varepsilon)=
+ \frac{\int_0^{\varepsilon/\bar\varepsilon}u^{\alpha-1}(1-u)^{\beta-1}\dd u}
+      {\int_0^1u^{\alpha-1}(1-u)^{\beta-1}\dd u}
+ \quad(0\le\varepsilon\le\bar\varepsilon).
+\]
+The chain rule multiplies the beta density at \(u=\varepsilon/\bar\varepsilon\) by \(1/\bar\varepsilon\). Holding the reference cutoff \(\varepsilon^*=\ln(x_H/x_L)/\rho\) and \(\lambda_0\) fixed, choose \(\beta\) for each \(\alpha\) from \(F_{\alpha,\beta}(\varepsilon^*)=\lambda_0\). This changes \(f(\varepsilon^*)\) without altering the reference allocation.
+
+If one changes wage elasticities while preserving a reference wage \(w_*\) at \((\gamma_*,\lambda_*)\), solve the wage schedule for its intercept:
+\[
+ \omega_{\rm ref}=w_*(\lambda_*/\lambda_{\rm ref})^{s_\lambda}
+                        (\gamma_*/\gamma_{\rm ref})^{-s_\gamma}.
+\]
+If the price wedge or \(a_0\) is changed, first recompute \(x_L,x_H,V_E\) at the target \((\gamma_*,\lambda_*,\eta_*)\). The two conditions restored by retargeting are free entry and an interior uniform schooling cutoff:
+\[
+ \kappa_{\rm new}=a_0 V_E/w_*,
+ \qquad \bar\varepsilon_{\rm new}=\frac{\ln(x_H/x_L)}{\rho\lambda_*}.
+\]
+For the alternative data-guided benchmark, start with target research employment \(m_R\) and set \(\kappa=m_R/\gamma_*\) because research uses \(\kappa\gamma_*\) workers. At the stated \(a_0\), vary \(p=a_1/a_0\) and close the equity budget until \(V_E=\kappa w_*/a_0\). Then recover \(\bar\varepsilon\) from the preceding schooling formula. Substitution verifies the four target values.
+
+For two equal-size ownership groups, group \(m\) has annuitized equity \(m b\), so the basket inversion is applied at \(Y_i^m=\bar w_i+m b\), and \(\lambda_m=F(\ln(x_H^m/x_L^m)/\rho)\). Set \(\tau_m=-\ln x_L^m/\gamma\), and use \(K_m=0\) if \(\tau_m\ge\eta\) and \(\int_{\tau_m}^\eta e^{-ra}\dd a\) otherwise. The aggregate entry value and flow profit are then
+\begin{align*}
+ V_E&=\frac{\pi}{2}\sum_m[\lambda_m J+(1-\lambda_m)K_m],\\
+ P&=\frac{\pi}{2}\sum_m[\lambda_m(1-d)+(1-\lambda_m)\pos{x_L^m-d}].
+\end{align*}
+The aggregate skill share is \(\tfrac12\sum_m\lambda_m\), so that share enters the wage schedule. The accounting identity remains \(b=P-\gamma V_E\) since \(\tfrac12[(1-s)+(1+s)]=1\). The responsive system solves this identity and free entry together with the aggregate schooling residual; the fixed system replaces the group cutoffs with their reference shares.

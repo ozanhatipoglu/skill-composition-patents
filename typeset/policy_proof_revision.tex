@@ -1,0 +1,118 @@
+\subsection{A locally feasible prospective branch}
+\begin{proof}[Proof of \textit{Proposition}~\bodyref{prop:local_policy}]
+Normalize \(N(0)=1\) and write \(r=\rho+g\). For \(0\le t<\eta_0\), the earliest surviving old grant has issue date \(t-\eta_0\). Before the announcement the frontier was \(N_0(u)=e^{\gamma_0u}\). Consequently the mass of surviving old grants is
+\[
+ M_o(t)=1-e^{\gamma_0(t-\eta_0)}\quad(0\le t<\eta_0),
+ \qquad M_o(t)=0\quad(t\ge\eta_0).
+\]
+Only skilled households buy them while protected. They pay a margin \(\pi\) on each of \(\lambda M_o(t)\) purchases. Discounting yields
+\begin{align*}
+ A_0&=\pi\lambda\int_0^{\eta_0}
+       e^{-rt}[1-e^{\gamma_0(t-\eta_0)}]\dd t\\
+    &=\pi\lambda\left[\Phi_r(\eta_0)
+                  -e^{-\gamma_0\eta_0}\Phi_{r-\gamma_0}(\eta_0)\right].
+\end{align*}
+This is \bodyeqref{eq:heritage}. Because the low-skill household purchases only expired varieties, its spending is \(pq e^{gt}\) and its wage is \(e^{gt}/a_0\). The budget then reads
+\[
+ pq\int_0^\infty e^{-(r-g)t}\dd t
+   =A_0+\frac{1}{a_0}\int_0^\infty e^{-(r-g)t}\dd t,
+ \qquad q=\frac{1/a_0+\rho A_0}{p}.
+\]
+Inserting \(x_L=q\) and \(x_H=h\) into \bodyeqref{eq:resources} and solving for \(h\) gives
+\[
+ h=1+
+ \frac{1-\lambda+\omega(g,\lambda)(\lambda-\kappa g)
+        -a_1[(1-\lambda)q+\lambda]}{a_0\lambda}.
+\]
+Here \(h=h_R\) is the resource-implied basket. At the fixed inherited state \(q\) and \(h_R\) depend on \(g,\lambda\). The private budget basket \(h_B\) also depends on \(\eta\), as shown below. The resource-reduced system imposes \(R_I=\pi\lambda J-\kappa\omega/a_0=0\) and \(E_I^R=\lambda-F(\ln(h_R/q)/\rho)=0\). Its local solution is also a solution of the original household budgets.
+
+\paragraph{Local solution.}
+At \(\eta=\eta_0\) and \(g=\gamma_0\), the pre- and post-announcement vintage schedules coincide. The \(A_0\) integral is the value of the same inherited stock giving \(S\) in the steady state at \(N(0)=1\). The expressions above therefore recover the stationary \(q,h\), and both residuals vanish at the reference. At fixed schooling, \(R_{I,g}\ne0\) gives a unique local solution \(g(\eta)\) by the implicit function theorem. When schooling responds, the determinant is
+\begin{align*}
+ \det \begin{pmatrix}R_{I,g}&R_{I,\lambda}\\ E^R_{I,g}&E^R_{I,\lambda}\end{pmatrix}
+ &=R_{I,g}E^R_{I,\lambda}-R_{I,\lambda}E^R_{I,g}\\
+ &=E^R_{I,\lambda}\left(R_{I,g}
+                   +R_{I,\lambda}(-E^R_{I,g}/E^R_{I,\lambda})\right).
+\end{align*}
+This is nonzero by hypothesis, so the same theorem gives the local solution in both unknowns. This is uniqueness within the stated constant-growth construction.
+
+\paragraph{Validity of the price bands.}
+For \(0\le t<\eta_0\), the first protected rank normalized by \(N(t)\) is \(e^{\gamma_0(t-\eta_0)-gt}\). Its log has slope \(\gamma_0-g\), so its infimum is the smaller of its endpoint values \(e^{-\gamma_0\eta_0}\) and \(e^{-g\eta_0}\). For \(t\ge\eta_0\), the earliest protected new patent has rank \(e^{g\max(0,t-\eta)}\), normalized to \(e^{-g\min(t,\eta)}\), with infimum \(e^{-g\eta}\). Combining the two intervals gives the lower bound
+\[
+ \min\bigl(e^{-\gamma_0\eta_0},e^{-g\eta_0},e^{-g\eta}\bigr)
+ =\min\bigl(e^{-\gamma_0\eta_0},e^{-g\max(\eta_0,\eta)}\bigr).
+\]
+The high-skill basket is beyond rank one in normalized units. Both bands therefore hold by continuity and the strict inequalities at the reference.
+
+\paragraph{Global optimality within each household problem.}
+The first-order candidates are \(q e^{gt}\) and \(h e^{gt}\), with utility multipliers \(1/(pq)\) and \(1/h\) because \(N(0)=1\). The pointwise objective after dividing quantities by \(N(t)\) is \(\ln x-\nu_i e_t(x)\) up to the common term \(\ln N(t)\), where \(e_t(x)=\E_t(N(t)x)/N(t)\). On a compact time interval containing both old and new expiration dates, the ranks defining the affine segments of \(e_t\) are continuous functions of the parameters. All prices lie in \([p,1]\), so \(px\le e_t(x)\le x\). Therefore \(\ln x-\nu_i e_t(x)\) tends to \(-\infty\) as \(x\to0\) or \(x\to\infty\), uniformly for the multipliers near their positive reference values. Relative to the value at \(x=1\), all maximizing baskets lie in a common compact interval. At the reference the normalized objective is independent of time and has a strictly concave maximum in the interior of the relevant segment. The value at the maximum exceeds the maximum over the compact interval outside any sufficiently small neighborhood. Uniform continuity preserves a positive gap for a sufficiently small reform. Within that neighborhood the local candidate is in the original segment and strictly maximizes the segment objective. After \(t\ge\max(\eta_0,\eta)\), the protected new vintages form a contiguous block at the frontier, so normalized spending is convex and the first-order condition suffices. This proves global maximization along the local path. For larger reported reforms the numerical check compares the maximizer of every segment at the sampled dates.
+
+\paragraph{The second budget and transversality.}
+The mass of new protected units is the aggregate of cohorts issued at \(u\ge0\) and protected during \(u\le t<u+\eta\). Its present value is
+\begin{align*}
+ \int_0^\infty e^{-rt} M_n(t)\dd t
+  &=\int_0^\infty g e^{gu}\!\int_u^{u+\eta}e^{-rt}\dd t\,\dd u\\
+  &=gJ\int_0^\infty e^{-(r-g)u}\dd u
+    =gJ/\rho .
+\end{align*}
+The old protected units have present value \(A_0/(\pi\lambda)\). Since the skilled household buys every variety, its expenditure is \((h-\pi)N(t)+\pi[M_o(t)+M_n(t)]\). Its discounted spending net of wage income is therefore
+\[
+ \frac{h-\pi-\omega/a_0}{\rho}
+   +\frac{A_0}{\lambda}+\frac{\pi gJ}{\rho}.
+\]
+Setting this expenditure equal to \(A_0\) and solving for \(h\) gives \(h_B=\pi+\omega/a_0+\rho A_0-\rho A_0/\lambda-\pi gJ\), as in \bodyeqref{eq:literal_budget}. Labor clearing yields
+\begin{align*}
+ p(1-\lambda)q+\lambda(h_R-\pi)
+   &=\frac{1-\lambda+\omega\lambda-\omega\kappa g}{a_0},\\
+ h_R&=\pi+\omega/a_0-\frac{1-\lambda}{\lambda}\rho A_0
+                      -\frac{\omega\kappa g}{a_0\lambda}.
+\end{align*}
+The second line uses \(pq=1/a_0+\rho A_0\). Subtracting gives \(h_B-h_R=-\pi gJ+\kappa\omega g/(a_0\lambda)=-(g/\lambda)R_I\). This proves \bodyeqref{eq:resource_budget_identity}, and at entry the resource-implied basket is financed by the original household budget. Thus both budgets hold. To recover the asset path, integrate the flow budget with its date-zero value. Because the lifetime budget holds,
+\[
+ e^{-rt}B_i(t)=\int_t^\infty e^{-rs}[\E_s(q_i(s))-w_i(s)]\dd s.
+\]
+Expenditure and income are bounded in absolute value by constants times \(e^{gs}\), so the right-hand side is bounded by a constant times \(e^{-\rho t}/\rho\), which tends to zero. This proves transversality and completes the feasibility argument.
+\end{proof}
+
+\subsection{Stationary attenuation and prospective amplification}
+\begin{proof}[Proof of \textit{Proposition}~\bodyref{prop:opposite}]
+Inside the inactive band, all protected demand comes from skilled buyers. Therefore both new-entry equations are \(\pi\lambda J(\rho+g,\eta)-\kappa\omega(g,\lambda)/a_0=0\) at the common allocation. This gives the same partial derivatives \(A,B,T\). At fixed \(\lambda\), differentiating entry gives \(A M_f+T=0\) and \(M_f=T/|A|\).
+
+For \(j=S,I\), differentiating the household-budget schooling condition implies \(\lambda'=\ell_{j,g}g'+\ell_{j,\eta}\). Substituting into \(A g'+B\lambda'+T=0\) gives
+\[
+ (A+B\ell_{j,g})M_e^j=-(T+B\ell_{j,\eta}),\qquad
+ M_e^j=\frac{T}{|A|}\frac{1-\psi_j}{1-\chi_j}.
+\]
+Since numerator and denominator are positive under the stated restrictions, \(\chi_S<\psi_S\) makes the stationary ratio less than one, and \(\chi_I>\psi_I\) makes the prospective ratio greater than one.
+
+To see why the total derivative survives the change of representation, at a free-entry point differentiate \bodyeqref{eq:resource_budget_identity} to obtain
+\[
+ \nabla h_B=\nabla h_R-(g/\lambda)\nabla R_I,\qquad
+ \nabla E_I^B=\nabla E_I^R+
+      \frac{f(\ln(h_R/q)/\rho)\,g}{\rho\lambda h_R}\nabla R_I.
+\]
+The two Jacobian rows are related by addition of a multiple of the entry row. This preserves the determinant in \((g,\lambda)\) and the solution to the differentiated system (including its term column). The zero term derivative in \(E_I^R\) is representation-specific. At fixed \(g,\lambda\), the original schooling premium has derivative \(-\pi g e^{-r\eta}/h_B<0\).
+\end{proof}
+
+\subsection{Derivatives of the prospective residuals}
+For the algebraic branch put \(L_0=\Phi_r(\eta_0)-e^{-\gamma_0\eta_0}\Phi_{r-\gamma_0}(\eta_0)\). Differentiation at the fixed inherited state yields
+\[
+ A_{0,g}=\pi\lambda\!\int_0^{\eta_0}\!-t e^{-rt}
+           [1-e^{\gamma_0(t-\eta_0)}]\dd t,\quad
+ A_{0,\lambda}=\pi L_0,\quad A_{0,\eta}=0 .
+\]
+Then \(q_z=\rho A_{0,z}/p\). Let \(Z_h=a_0\lambda(h-1)\) denote the numerator of the expression for \(h-1\). Its derivatives are
+\begin{align*}
+ Z_{h,g}&=\omega_g(\lambda-\kappa g)-\kappa\omega
+                       -a_1(1-\lambda)q_g,\\
+ Z_{h,\lambda}&=-1+\omega_\lambda(\lambda-\kappa g)+\omega
+                       -a_1[(1-\lambda)q_\lambda-q+1],\\
+ h_g&=Z_{h,g}/(a_0\lambda),\qquad
+ h_\lambda=Z_{h,\lambda}/(a_0\lambda)-(h-1)/\lambda .
+\end{align*}
+For \(z=g,\lambda,\eta\), these give the derivatives \(h_{R,z}\) with \(h_{R,\eta}=q_\eta=0\). Entry gives \(R_{I,g}=\pi\lambda J_g-\kappa\omega_g/a_0\), \(R_{I,\lambda}=\pi J-\kappa\omega_\lambda/a_0\), and \(R_{I,\eta}=\pi\lambda e^{-r\eta}\). At \(R_I=0\), the original budget derivative is \(h_{B,z}=h_{R,z}-(g/\lambda)R_{I,z}\). Hence
+\[
+ E^B_{I,z}=\mathbf1_{\{z=\lambda\}}
+            -\frac{f}{\rho}(h_{B,z}/h_B-q_z/q).
+\]
+The code also differentiates both residual systems independently with centered differences at relative step \(10^{-6}\), holding the inherited state fixed. The schooling derivatives and their feedback coefficients differ across the systems; the reported total responses agree.

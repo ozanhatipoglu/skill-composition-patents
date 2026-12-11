@@ -1,0 +1,84 @@
+\subsection{Patent duration and the conditional schooling incentive}
+\begin{proof}[Proof of \textit{Proposition}~\bodyref{prop:direct_sign}]
+Use \(x=x_L\), \(h=x_H\), \(d=e^{-\gamma\eta}\), and \(b=\rho S\). Throughout the proof, a partial derivative in one of \(\gamma,\lambda,\eta\) holds the other two fixed and solves the equity budget. In particular, \(d_\eta=-\gamma d\) and \(J_\eta=e^{-r\eta}\) at fixed \(\gamma\).
+
+\paragraph{Purchases after expiry.}
+If \(x<d\), all protected sales go to skilled households. Hence
+\[
+ V_E=\pi\lambda J,\quad P=\pi\lambda(1-d),\quad
+ b=\pi\lambda(1-d-\gamma J),\quad
+ x=\frac{1/a_0+b}{p},\quad h=px+\Delta+\pi d.
+\]
+At fixed growth and skill, differentiating these expressions gives
+\begin{align*}
+ b_\eta&=\pi\lambda(-d_\eta-\gamma J_\eta)
+       =\pi\lambda\gamma(d-e^{-r\eta})
+       =\pi\lambda\gamma d(1-e^{-\rho\eta})>0,\\
+ x_\eta&=b_\eta/p>0,\\
+ h_\eta&=b_\eta+\pi d_\eta
+       =-\pi\gamma d[1-\lambda(1-e^{-\rho\eta})]<0.
+\end{align*}
+It follows immediately that \(D_\eta=h_\eta/h-x_\eta/x<0\).
+
+\paragraph{Purchases during protection.}
+If \(x>d\), the low-skill budget gives \(x=1/a_0+b+\pi d\), and subtracting the budgets gives \(h=x+\Delta\). Substituting \(b=P-\gamma V_E\) into the low-skill budget yields
+\begin{align*}
+ x&=1/a_0+\pi[\lambda(1-d)+(1-\lambda)(x-d)]-\gamma V_E+\pi d\\
+  &=1/a_0+\pi[\lambda+(1-\lambda)x]-\gamma V_E .
+\end{align*}
+Use \(V_{E,x}=\pi(1-\lambda)x^{\rho/\gamma}/\gamma\). At fixed \(x,\gamma,\lambda\), both sales streams extend by the same additional amount at expiry, so \(V_{E,\eta}|_x=\pi e^{-r\eta}\). Therefore
+\begin{align*}
+ x_\eta&=\pi(1-\lambda)x_\eta-\gamma(\pi e^{-r\eta}+V_{E,x}x_\eta),\\
+ H x_\eta&=-\gamma\pi e^{-r\eta},\qquad
+ H=1-\pi(1-\lambda)+\gamma V_{E,x}
+   =1-\pi(1-\lambda)(1-x^{\rho/\gamma})>0 .
+\end{align*}
+Thus \(h_\eta=x_\eta<0\) and \(D_\eta=(1/h-1/x)x_\eta>0\). Since \(x>d\), \(x^{\rho/\gamma}>e^{-\rho\eta}\). The bound
+\[
+ H=1-\pi(1-\lambda)+\pi(1-\lambda)x^{\rho/\gamma}
+ \ge x^{\rho/\gamma}>e^{-\rho\eta}
+\]
+implies \(b_\eta=x_\eta-\pi d_\eta=\pi\gamma d(1-e^{-\rho\eta}/H)>0\). Equity income rises even though both households lose enough discounts to reduce real consumption.
+
+\paragraph{Schooling regularity and the entry slopes.}
+In the inactive band, \(p x_\lambda=b_\lambda=\pi(1-d-\gamma J)\), with
+\[
+ 1-d-\gamma J
+ =\gamma\int_0^\eta (e^{-\gamma a}-e^{-ra})\dd a>0 .
+\]
+In the active band differentiation at fixed \(\gamma,\eta\) gives
+\[
+ x_\lambda=\pi(1-x)+\pi(1-\lambda)x_\lambda
+              -\gamma[\pi(J-K)+V_{E,x}x_\lambda].
+\]
+Collecting terms gives \(H x_\lambda=\pi[1-x-\gamma(J-K)]\). Since \(x=e^{-\gamma\tau}\), the bracket is \(\gamma\int_0^\tau(e^{-\gamma a}-e^{-ra})\dd a>0\). To sign \(D_\lambda\), write \(h=p_m x+G\), with \(p_m=p\) and \(G=\Delta+\pi d\) before protected adoption, or \(p_m=1\) and \(G=\Delta\) during protected adoption. Then
+\[
+ D_\lambda=\frac{G_\lambda}{h}-\frac{G x_\lambda}{hx}
+           <0,\qquad G_\lambda=\omega_\lambda/a_0\le0 .
+\]
+Write \(f=F'(D/\rho)>0\). The schooling residual has \(E_\lambda=1-(f/\rho)D_\lambda>1\). Continuity at \(x=d\) follows from the common expenditure and valuation limits. The positive one-sided slopes imply at most one zero on a connected admissible interval. At a strict interior zero, implicit differentiation gives \(\ell_\eta=-E_\eta/E_\lambda=(f/\rho)D_\eta/E_\lambda\).
+
+The entry derivative \(B=\pi(J-K)+V_{E,x}x_\lambda-\kappa\omega_\lambda/a_0\) is positive: \(J-K>0\), \(V_{E,x}x_\lambda\ge0\), and \(-\kappa\omega_\lambda/a_0\ge0\). Before protected adoption \(T=\pi\lambda e^{-r\eta}>0\). During protected adoption
+\[
+ T=\pi e^{-r\eta}+V_{E,x}x_\eta
+  =\pi e^{-r\eta}\frac{H-\gamma V_{E,x}}{H}
+  =\pi e^{-r\eta}\frac{1-\pi(1-\lambda)}{H}>0.
+\]
+Thus \(\psi=-B\ell_\eta/T\) has the opposite sign to the conditional schooling response.
+
+\paragraph{Direction at the adoption boundary.}
+Define \(u=x-d\). Holding \(\gamma,\lambda\) fixed, \(u_\eta=x_\eta+\gamma d>0\) on the inactive side. On the active side, \(u_\eta=\gamma d(1-\pi e^{-\rho\eta}/H)>0\). At fixed \(\gamma\), consider \(D\) written as a function of \(u,\lambda,\eta\) on each side. At \(u=0\), set \(D^k=\ln(d+\Delta)-\ln d\). Its derivatives at fixed \(u\) satisfy
+\[
+ D_\eta^k=(1/(d+\Delta)-1/d)d_\eta>0,\qquad
+ D_\lambda^k=\Delta_\lambda/(d+\Delta)\le0 .
+\]
+The chain rule gives \(D_\eta=D_u u_\eta+D_\eta^k\) and \(D_\lambda=D_u x_\lambda+D_\lambda^k\). Along the conditional schooling curve,
+\begin{align*}
+ E_\lambda\frac{\dd u}{\dd\eta}\bigg|_\gamma
+ &= E_\lambda u_\eta+x_\lambda (f/\rho)D_\eta\\
+ &=u_\eta[1-(f/\rho)(D_u x_\lambda+D_\lambda^k)]
+       +x_\lambda(f/\rho)(D_u u_\eta+D_\eta^k)\\
+ &=u_\eta[1-(f/\rho)D_\lambda^k]+(f/\rho)x_\lambda D_\eta^k>0 .
+\end{align*}
+The terms containing \(D_u\) cancel on each side. The regular branches at fixed growth therefore pass from \(u<0\) to \(u>0\) when duration increases through the boundary. When free entry is allowed to change growth as well, the direction also depends on the growth response.
+\end{proof}

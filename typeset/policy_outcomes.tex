@@ -1,0 +1,32 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.83cm,font=\small,every node/.style={inner sep=2pt}]
+\draw[gray!65] (0,.54) -- (0,6.08);
+
+\node[anchor=west] at (-7.85,6.12) {Shorten the term to 19 years};
+\draw[line width=5pt,line cap=round,timelineSlate] (0,5.12) -- (\shortFixed,5.12);
+\draw[line width=5pt,line cap=round,timelineTeal] (0,4.19) -- (\shortResponsive,4.19);
+\node[anchor=south west,font=\footnotesize,text=timelineSlate] at (\shortFixed,5.32)
+     {\shortFixedLabel\% with fixed schooling};
+\node[anchor=south west,font=\footnotesize,text=timelineTeal] at (\shortResponsive,4.39)
+     {\shortResponsiveLabel\% with responsive schooling};
+
+\node[anchor=west] at (-7.85,3.06) {Lengthen the term to 20.3 years};
+\draw[line width=5pt,line cap=round,timelineSlate] (0,2.22) -- (\longFixed,2.22);
+\draw[line width=5pt,line cap=round,timelineTeal] (0,1.28) -- (\longResponsive,1.28);
+\node[anchor=south east,font=\footnotesize,text=timelineSlate] at (\longFixed,2.42)
+     {+\longFixedLabel\% with fixed schooling};
+\node[anchor=south east,font=\footnotesize,text=timelineTeal] at (\longResponsive,1.48)
+     {+\longResponsiveLabel\% with responsive schooling};
+
+\draw[->,gray!70] (-8.05,.54) -- (3.38,.54);
+\foreach \x in {-8,-6,-4,-2,0,2}{
+   \draw[gray!70] (\x,.44) -- (\x,.62);
+   \node[anchor=north,font=\footnotesize] at (\x,.41) {\(\x\)};
+}
+\node[anchor=north,font=\footnotesize] at (-2.4,-.08)
+     {Welfare change as a share of reference consumption (\%)};
+\end{tikzpicture}
+\caption{Illustrative welfare changes from the same twenty-year reference economy. The shortening is one year and the extension is 0.3 years. Each percentage expresses the welfare change in units of consumption. The comparison follows the local equilibrium path described in the text.}
+\label{fig:policy_outcomes}
+\end{figure}

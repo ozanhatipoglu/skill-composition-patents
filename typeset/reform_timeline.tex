@@ -1,0 +1,33 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.48cm,y=.76cm,font=\small,
+                    every node/.style={inner sep=2pt}]
+\draw[gray!55,densely dashed] (0,.68) -- (0,5.70);
+\draw[gray!55,densely dashed] (20,.68) -- (20,3.91);
+\node[anchor=south] at (0,5.72) {Announcement};
+
+\node[anchor=south west] at (-2,4.87) {Existing patent keeps its original term};
+\draw[line width=4.5pt,line cap=round,timelineSlate] (-2,4.66) -- (18,4.66);
+\fill[timelineSlate] (18,4.66) circle[radius=2.7pt];
+\node[anchor=west,font=\footnotesize] at (18.3,4.66) {Expires in year 18};
+
+\node[anchor=south west,text=plotred] at (0,3.42) {Shorten new grants to 19 years};
+\draw[line width=4.5pt,line cap=round,plotred] (0,3.21) -- (19,3.21);
+\fill[plotred] (19,3.21) circle[radius=2.7pt];
+\node[anchor=north east,text=plotred,font=\footnotesize] at (19.02,3.0) {Expires in year 19};
+
+\node[anchor=south west,text=timelineTeal] at (0,1.97) {Extend new grants to 20.3 years};
+\draw[line width=4.5pt,line cap=round,timelineTeal] (0,1.76) -- (20.3,1.76);
+\fill[timelineTeal] (20.3,1.76) circle[radius=2.7pt];
+\node[anchor=north east,text=timelineTeal,font=\footnotesize] at (20.43,1.55) {Expires in year 20.3};
+
+\draw[->,gray!70] (-2.7,.68) -- (23.7,.68);
+\foreach \x/\lbl in {-2/{\(-2\)},0/0,20/20}{
+   \draw[gray!70] (\x,.59) -- (\x,.77);
+   \node[anchor=north,font=\footnotesize] at (\x,.55) {\lbl};
+}
+\node[anchor=north,font=\footnotesize] at (10,.06) {Years relative to the announcement};
+\end{tikzpicture}
+\caption{Patent expiry under the two prospective reforms. An existing patent granted two years before the announcement expires in year 18 in either case. The second and third rows follow a patent granted at the announcement under the new terms. The dashed line at year 20 marks when that new patent would expire if the government kept the original term.}
+\label{fig:reform_timing}
+\end{figure}

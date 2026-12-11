@@ -1,0 +1,27 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.49cm,y=.85cm,font=\small,every node/.style={inner sep=2pt}]
+\draw[gray!60,densely dashed] (12,.89) -- (12,5.05);
+\node[anchor=south] at (12,5.08) {Policy announced};
+
+\node[anchor=west] at (0,4.35) {Schooling fixed at the announcement};
+\draw[->,gray!62] (0,3.74) -- (26,3.74);
+\fill[timelineSlate] (2.0,3.74) circle[radius=2.25pt];
+\fill[timelineSlate] (7.2,3.74) circle[radius=3.05pt];
+\fill[black!85] (12,3.74) circle[radius=2.7pt];
+\node[font=\footnotesize,anchor=north] at (2.0,3.58) {Receive shares};
+\node[font=\footnotesize,anchor=north,text=timelineSlate] at (7.2,3.58) {Choose schooling};
+\node[font=\footnotesize,anchor=north] at (21.0,3.58) {Existing skills carry forward};
+
+\node[anchor=west] at (0,2.07) {Schooling responds to the announcement};
+\draw[->,gray!62] (0,1.47) -- (26,1.47);
+\fill[timelineSlate] (2.0,1.47) circle[radius=2.25pt];
+\fill[black!85] (12,1.47) circle[radius=2.7pt];
+\fill[timelineTeal] (16.3,1.47) circle[radius=3.05pt];
+\node[font=\footnotesize,anchor=north] at (2.0,1.32) {Receive shares};
+\node[font=\footnotesize,anchor=north,text=timelineTeal] at (16.3,1.32) {Choose schooling};
+\node[font=\footnotesize,anchor=north] at (23.0,1.32) {Production begins};
+\end{tikzpicture}
+\caption{The timing of the announcement defines the two education experiments. The same initial shares are assigned before schooling in both. Households choose schooling once. The figure shows the order of decisions.}
+\label{fig:schooling_timing}
+\end{figure}

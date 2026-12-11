@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.96\linewidth,height=5.65cm,
+  xmin=0,xmax=32,ymin=-69,ymax=28,
+  xlabel={Years after the announcement},
+  ylabel={Financial wealth gap (\%)},
+  ylabel style={font=\footnotesize},
+  xtick={0,5,10,15,20,25,30},
+  ytick={-60,-40,-20,0,20},
+  grid=major,xmajorgrids=false,
+  scaled ticks=false,
+]
+\addplot[timelineSlate,thick,densely dashed,forget plot]
+  table[x=time,y=reference_gap,col sep=comma]{output/wealth_paths.csv};
+\addplot[timelineTeal,very thick,forget plot]
+  table[x=time,y=longer_gap,col sep=comma]{output/wealth_paths.csv};
+\addplot[plotred,very thick,forget plot]
+  table[x=time,y=shorter_gap,col sep=comma]{output/wealth_paths.csv};
+\node[anchor=south east,text=timelineTeal,font=\footnotesize]
+  at (axis cs:30,\wealthLongEnd) {Extend to 20.3 years \enspace \(\wealthLongEnd\%\)};
+\node[anchor=south east,text=timelineSlate,font=\footnotesize]
+  at (axis cs:30,0) {Keep 20 years};
+\node[anchor=south east,text=plotred,font=\footnotesize]
+  at (axis cs:30,\wealthShortEnd) {Shorten to 19 years \enspace \(\wealthShortEnd\%\)};
+\end{axis}
+\end{tikzpicture}
+\caption{The financial wealth gap under the two reforms when schooling responds. The gap divides the difference in per-household shareholdings (skilled minus unskilled, by market value) by unskilled wealth. Equal shares give a zero gap at the announcement and throughout the no-reform path. Each curve levels off once all inherited patents have expired and new grants have been issued under the new term for at least one full term.}
+\label{fig:wealth_gap}
+\end{figure}

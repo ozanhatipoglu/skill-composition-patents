@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.78\textwidth,height=5.1cm,xmin=17,xmax=24,ymin=-.19,ymax=.085,
+ xlabel={Patent term (years)},ylabel={Change in skilled share (pp per year)},
+ axis y line=left,axis x line=bottom,
+ extra y ticks={0},extra y tick style={grid=major,major grid style={gray!58}}]
+\addplot[plotblue,very thick] table[x=term,y=direct,col sep=comma]{output/direct_inactive.csv};
+\addplot[plotred,very thick,dashed] table[x=term,y=direct,col sep=comma]{output/direct_active.csv};
+\draw[gray!65,densely dotted] (axis cs:\directKink,-.19) -- (axis cs:\directKink,.085);
+\node[plotblue,font=\footnotesize,anchor=west] at (axis cs:17.2,-.046) {Buy after expiry};
+\node[plotred,font=\footnotesize,anchor=east] at (axis cs:23.86,.067) {Buy during protection};
+\end{axis}
+\end{tikzpicture}
+\caption{The schooling response to one more year of protection at a growth rate of 2 percent. The vertical guide marks the term at which lower-income households first reach a product at expiry. The two lines approach that threshold from their respective regimes.}
+\label{fig:direct_sign}
+\end{figure}

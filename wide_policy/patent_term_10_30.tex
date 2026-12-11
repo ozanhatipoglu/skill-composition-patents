@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,microtype}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Patent terms from 10 to 30 years},pdfauthor={}}
+\pgfplotsset{compat=1.16,every axis/.append style={
+ width=.46\textwidth,height=5.2cm,xmin=10,xmax=30,
+ axis lines=left,grid=major,major grid style={gray!20},
+ xtick={10,15,20,25,30},tick label style={font=\footnotesize},
+ xlabel={Patent term (years)},xlabel style={font=\small}}}
+\definecolor{fixedline}{HTML}{5F6671}
+\definecolor{schoolline}{HTML}{0B617A}
+\title{Patent terms from 10 to 30 years}
+\author{}
+\date{}
+\input{output/note_values}
+\begin{document}
+\maketitle
+
+\noindent Every reform starts with the same inherited patent vintages and equal share endowments. Existing patents retain their expiry dates. The test evaluates new terms in quarter-year steps from 10 to 30 years, with additional tests near the boundaries of the two-percent-growth reference branch.
+
+\paragraph{Early-market branch.}
+Welfare rises through the verified terms. With schooling fixed, the reference branch reaches a lower affordability boundary at \fixedFloor{} years. With responsive schooling, the positive-growth branch folds at \schoolFold{} years. At the upper end, low-skill consumers reach the first protected good at \fixedCeiling{} years with fixed schooling and \schoolCeiling{} years with responsive schooling. Just inside those boundaries, the consumption-equivalent gains are \earlyFixedCE\% and \earlySchoolCE\%, respectively.
+
+\paragraph{Protected-adoption branch.}
+A higher-growth equilibrium also exists with the same inherited assets at 20 years. At 30 years, welfare is highest on the verified portion of this branch. Relative to the corresponding 20-year equilibrium, consumption-equivalent gains are \highFixedCE\% with original schooling fixed and \highSchoolCE\% with responsive schooling. Holding schooling at \matchedSkill\%, its high-growth no-reform level, gives a matched gain of \matchedCE\%. The 30-year outcomes with the original schooling share fixed and with responsive schooling imply annual growth of \highFixedGrowth\% and \highSchoolGrowth\%, respectively. These outcomes require \highFixedResearch\% and \highSchoolResearch\% of the workforce in research, respectively.
+
+\begin{center}
+\small
+\begin{tabular}{r*{4}{r}}
+\toprule
+& \multicolumn{2}{c}{Early-market branch} & \multicolumn{2}{c}{Protected-adoption branch}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Term & Fixed & Responsive & Fixed & Responsive\\
+\midrule
+\input{output/note_table}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.90\linewidth}{\small Gains are percentages of no-reform real consumption relative to the matching 20-year equilibrium. Fixed schooling holds the share from the original low-growth economy. A dash indicates a term without a verified welfare comparison for that branch and schooling treatment.}
+\end{center}
+
+\clearpage
+\section*{Welfare by equilibrium branch}
+\noindent\small Gray dashed lines hold the original schooling share fixed. Blue lines allow schooling to respond. Each series compares terms to its own 20-year outcome.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[title={Early market},ylabel={Consumption-equivalent gain (\%)}]
+\addplot[fixedline,ultra thick,dashed] table[x=term,y=ce,col sep=comma]{output/figure_series_0.csv};
+\addplot[schoolline,very thick] table[x=term,y=ce,col sep=comma]{output/figure_series_1.csv};
+\end{axis}
+\begin{axis}[xshift=.49\textwidth,title={Protected adoption}]
+\addplot[fixedline,ultra thick,dashed] table[x=term,y=ce,col sep=comma]{output/figure_series_2.csv};
+\addplot[schoolline,very thick] table[x=term,y=ce,col sep=comma]{output/figure_series_4.csv};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\normalsize
+
+\section*{Construction and verification}
+On the early-market branch, only skilled households buy while a patent is active. Constant growth and interest rates follow the announcement. The present value of low-skill wages and inherited dividends determines low-skill consumption. At the lower responsive-schooling endpoint, the derivative of the implied schooling equation with respect to growth vanishes, while its curvature and its response to the term are nonzero. The upper endpoints occur when low-skill consumers reach protected goods at the late-time price schedule.
+
+On the protected-adoption branch, low-skill households first buy within or at the edge of the discounted part of the hierarchy. After crossing the legacy price boundary, their marginal purchase price stays at one. The construction solves backward from that crossing using the entry and resource equations. Household budgets and the education cutoff determine long-run growth and the skill share. Independent verification reintegrates entrant revenue and both household budgets at actual vintage prices and checks labor accounting, research feasibility, and choices across price segments.
+
+\section*{Interpretation}
+Welfare continues to rise through 30 years on the verified higher-growth branch. This result is conditional on households and firms coordinating on that equilibrium. The model leaves open which equilibrium the reference economy would reach after a reform. The test establishes the best verified term on the higher-growth branch and the narrower range supported on the reference branch. An optimum independent of equilibrium selection remains open.
+\end{document}
